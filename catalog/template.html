@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Explore Louijie's projects</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #15312f;
+        --muted: #45615f;
+        --line: #c9d7d0;
+        --paper: #f7f8f3;
+        --green: #006d62;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          17px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1250px;
+        margin: auto;
+        padding: 48px 24px;
+      }
+      header {
+        max-width: 850px;
+        margin-bottom: 32px;
+      }
+      .eyebrow {
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--green);
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 4rem);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        margin: 12px 0 20px;
+      }
+      header p {
+        color: var(--muted);
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 3px;
+      }
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #b45910;
+        outline-offset: 4px;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: end;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+      }
+      .field {
+        flex: 2;
+        min-width: 220px;
+      }
+      .field.domain {
+        flex: 1;
+      }
+      label {
+        display: block;
+        font-weight: 650;
+        margin-bottom: 6px;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        border: 1px solid #66847c;
+        border-radius: 7px;
+        padding: 11px;
+        min-height: 48px;
+      }
+      input,
+      select {
+        width: 100%;
+        background: #fff;
+        color: var(--ink);
+      }
+      button {
+        cursor: pointer;
+        background: var(--green);
+        color: #fff;
+        padding-inline: 20px;
+      }
+      #count {
+        margin: 20px 0;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 335px), 1fr));
+        gap: 18px;
+      }
+      article {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      article[hidden] {
+        display: none;
+      }
+      .category {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--muted);
+        margin: 0;
+      }
+      h2 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+        margin: 10px 0;
+      }
+      article > p {
+        margin: 10px 0;
+      }
+      dl {
+        font-size: 15px;
+        margin: 10px 0;
+      }
+      dt {
+        font-weight: 700;
+        margin-top: 10px;
+      }
+      dd {
+        margin: 2px 0;
+        color: var(--muted);
+      }
+      .tags {
+        font-size: 13px;
+        color: var(--green);
+        font-weight: 600;
+      }
+      .work {
+        margin-top: auto;
+        padding-top: 18px;
+        font-size: 15px;
+      }
+      footer {
+        margin-top: 40px;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      #empty {
+        padding: 32px;
+        border: 1px dashed var(--line);
+      }
+      @media (max-width: 500px) {
+        main {
+          padding: 28px 16px;
+        }
+        .filters {
+          padding: 16px;
+        }
+        .field {
+          min-width: 100%;
+        }
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Louijie Compo · Public source projects</p>
+        <h1>Find a project.<br />Know where to start.</h1>
+        <p>
+          Explore systems, simulations and learning experiments. Each project
+          includes a first step, prerequisites and the limits of its claims.
+        </p>
+      </header>
+      <section class="filters" aria-label="Filter projects">
+        <div class="field">
+          <label for="search">Search projects</label
+          ><input
+            id="search"
+            type="search"
+            placeholder="Try Python, sensors, replay or Rust"
+            autocomplete="off"
+          />
+        </div>
+        <div class="field domain">
+          <label for="domain">Domain</label
+          ><select id="domain">
+            <option value="">All domains</option>
+            <!--OPTIONS-->
+          </select>
+        </div>
+        <button id="clear" type="button">Clear filters</button>
+      </section>
+      <p id="count" role="status" aria-live="polite">{{COUNT}} projects</p>
+      <noscript
+        ><p>
+          JavaScript is off. All projects remain available below; use your
+          browser's Find command.
+        </p></noscript
+      >
+      <p id="empty" hidden>
+        No projects match. Try another term or clear the filters.
+      </p>
+      <section class="grid" aria-label="Projects"><!--CARDS--></section>
+      <footer>
+        Reviewed {{DATE}} · {{COUNT}} active public source repositories. Forks
+        and archived repositories are excluded. This is a reviewed snapshot, not
+        a live CI dashboard. Draft work is not described as shipped. This file
+        works offline; repository links need a connection.
+        <a href="https://github.com/xsparc">GitHub profile</a>
+      </footer>
+    </main>
+    <script>
+      /*FILTER*/
+    </script>
+  </body>
+</html>
