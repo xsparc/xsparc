@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "owner": "xsparc",
+  "reviewed_on": "2026-12-09",
+  "projects": [
+    {
+      "repo": "aeroloop",
+      "title": "AeroLoop",
+      "category": "Simulation & graphics",
+      "summary": "Drone control experiments with recorded acceptance evidence.",
+      "start": "Begin with the CPU controller and replay instructions in the README.",
+      "needs": "CPU for controller tests; optional simulation/GPU tooling.",
+      "limit": "Simulation evidence does not qualify physical flight.",
+      "tags": ["Python", "C++", "CPU", "drone"]
+    },
+    {
+      "repo": "causalspan",
+      "title": "CausalSpan",
+      "category": "AI & developer tools",
+      "summary": "Local OpenTelemetry traces, comparisons and mocked tool replay.",
+      "start": "Follow the Python quick start to record and inspect a local trace.",
+      "needs": "Python; real provider credentials are unnecessary for mocked replay.",
+      "limit": "Recorded or mocked calls are not proof of live-provider behavior.",
+      "tags": ["Python", "CPU", "OpenTelemetry", "agents"]
+    },
+    {
+      "repo": "cogniform",
+      "title": "Cogniform",
+      "category": "Simulation & graphics",
+      "summary": "Agent-controlled 3D scenes with versioned observations and replay.",
+      "start": "Read the Rust example workflow and its observation/replay contracts.",
+      "needs": "Rust; renderer requirements depend on the selected example.",
+      "limit": "Experimental engine; diagnostic images accompany canonical scene data.",
+      "tags": ["Rust", "3D", "agents"]
+    },
+    {
+      "repo": "cuda-examples",
+      "title": "CUDA Examples",
+      "category": "Learning & experiments",
+      "summary": "Notebook experiments in GPU programming and image operations.",
+      "start": "Inspect the notebooks and their CUDA environment requirements.",
+      "needs": "Notebook environment and a compatible CUDA GPU for native execution.",
+      "limit": "Default-branch notebooks are experiments; newer CLI work may still be in a draft PR.",
+      "tags": ["Python", "CUDA", "GPU", "notebooks"]
+    },
+    {
+      "repo": "edgeforge",
+      "title": "EdgeForge",
+      "category": "AI & developer tools",
+      "summary": "Reproducible model artifacts and explicit edge-runtime contracts.",
+      "start": "Use the README's local artifact workflow and inspect backend limitations.",
+      "needs": "Python; backend-specific runtimes are optional integrations.",
+      "limit": "Artifact validation alone does not prove target-device inference.",
+      "tags": ["Python", "CPU", "models", "edge"]
+    },
+    {
+      "repo": "elk-kubernetes",
+      "title": "ELK Kubernetes",
+      "category": "Learning & experiments",
+      "summary": "A starting point for an Elasticsearch, Logstash and Kibana lab.",
+      "start": "Check the README and open PRs for the first runnable ingestion lab.",
+      "needs": "A local Kubernetes environment for eventual runtime exercises.",
+      "limit": "The reviewed default branch is a README scaffold, not a production deployment.",
+      "tags": ["Kubernetes", "logs", "containers"]
+    },
+    {
+      "repo": "iSensor-FX3-API",
+      "title": "iSensor FX3 API",
+      "category": "Devices & operating systems",
+      "summary": "Host API for an FX3-based sensor evaluation interface.",
+      "start": "Inspect the host library, solution and included API examples.",
+      "needs": "Windows/.NET Framework; compatible USB hardware for device integration.",
+      "limit": "Offline host tests cannot establish USB or sensor behavior.",
+      "tags": ["C#", "Windows", "USB", "hardware"]
+    },
+    {
+      "repo": "iSensor-FX3-Firmware",
+      "title": "iSensor FX3 Firmware",
+      "category": "Devices & operating systems",
+      "summary": "FX3 firmware for sensor communication and streaming.",
+      "start": "Read firmware build prerequisites before attempting a device image.",
+      "needs": "Vendor FX3 SDK, ARM toolchain and a compatible evaluation board.",
+      "limit": "Host-side C tests do not qualify a firmware image or board.",
+      "tags": ["C", "firmware", "USB", "hardware"]
+    },
+    {
+      "repo": "ludoweave-engine",
+      "title": "LudoWeave Engine",
+      "category": "Simulation & graphics",
+      "summary": "Small deterministic 2D worlds, typed commands and verified replay.",
+      "start": "Run the headless Python quick start before optional graphics/audio examples.",
+      "needs": "Python and CPU for headless workflows; optional graphics/audio backends.",
+      "limit": "Community-alpha engine; backend and replay claims have explicit boundaries.",
+      "tags": ["Python", "CPU", "2D", "games", "replay"]
+    },
+    {
+      "repo": "MakopaOS",
+      "title": "MakopaOS",
+      "category": "Devices & operating systems",
+      "summary": "Educational BIOS and Rust/UEFI operating-system experiments.",
+      "start": "Follow the pinned toolchain and QEMU verification instructions.",
+      "needs": "Rust, assembler and pinned emulator/firmware dependencies.",
+      "limit": "An educational kernel lab, not a general-purpose production OS.",
+      "tags": ["Rust", "assembly", "QEMU", "kernel"]
+    },
+    {
+      "repo": "mems-fxlp",
+      "title": "MEMS FXLP",
+      "category": "Devices & operating systems",
+      "summary": "Windows sensor evaluation and signal-analysis application.",
+      "start": "Inspect the WPF solution and device prerequisites.",
+      "needs": "Windows/.NET Framework; a compatible sensor interface for live capture.",
+      "limit": "Raw samples require known timing and calibration for physical interpretation.",
+      "tags": ["C#", "Windows", "sensors", "hardware", "FFT"]
+    },
+    {
+      "repo": "omniweft",
+      "title": "Omniweft",
+      "category": "Simulation & graphics",
+      "summary": "A C++ world engine with a Python SDK and recoverable scene edits.",
+      "start": "Follow the native build and SDK examples, then inspect recorded renderer evidence.",
+      "needs": "C++20 toolchain; Vulkan-capable graphics for presentation paths.",
+      "limit": "Experimental engine; source, SDK and renderer evidence have separate scopes.",
+      "tags": ["C++", "Python", "Vulkan", "3D"]
+    },
+    {
+      "repo": "pwa-sensors",
+      "title": "PWA Sensors",
+      "category": "Learning & experiments",
+      "summary": "Browser sensor exploration project.",
+      "start": "Check the README and open PRs for the first live sensor workflow.",
+      "needs": "A compatible browser/device; permissions and secure-context support vary.",
+      "limit": "The reviewed default branch is a scaffold; simulated browser tests do not qualify physical sensors.",
+      "tags": ["JavaScript", "browser", "sensors"]
+    },
+    {
+      "repo": "quorumlens",
+      "title": "QuorumLens",
+      "category": "AI & developer tools",
+      "summary": "Distributed-store experiments and bounded consistency checking.",
+      "start": "Run the documented local cluster and small-history checking examples.",
+      "needs": "Rust and local processes for the native demonstration.",
+      "limit": "Bounded histories and modeled assumptions are not a production consistency guarantee.",
+      "tags": ["Rust", "CPU", "distributed systems"]
+    },
+    {
+      "repo": "readback-matrix",
+      "title": "Readback Matrix",
+      "category": "AI & developer tools",
+      "summary": "Regression matrices for generated artifacts and adapter read-back.",
+      "start": "Follow the Python adapter and matrix examples.",
+      "needs": "Python; each adapter declares its own executable/environment requirements.",
+      "limit": "Read-back results apply to the selected adapters and declared evidence scope.",
+      "tags": ["Python", "CPU", "testing", "artifacts"]
+    },
+    {
+      "repo": "simweave",
+      "title": "SimWeave",
+      "category": "Simulation & graphics",
+      "summary": "Scenario-driven simulation, telemetry and regression comparisons.",
+      "start": "Begin with the lightweight Python workflow before ROS/Gazebo integrations.",
+      "needs": "Python/CPU for core paths; external simulators for their integration lanes.",
+      "limit": "Saved simulation evidence retains its simulator and observation assumptions.",
+      "tags": ["Python", "CPU", "ROS", "Gazebo"]
+    },
+    {
+      "repo": "slash",
+      "title": "Slash",
+      "category": "Learning & experiments",
+      "summary": "Unreal C++ exercises with a flying pawn and character scaffold.",
+      "start": "Inspect source and open build-repair work before attempting gameplay.",
+      "needs": "Licensed Unreal Engine and its native C++ toolchain; original Content assets are absent.",
+      "limit": "Source-only prototype; original maps and input assets are not a playable checkout.",
+      "tags": ["C++", "Unreal", "games", "Windows"]
+    },
+    {
+      "repo": "super-octo-eureka",
+      "title": "Super Octo Eureka",
+      "category": "Learning & experiments",
+      "summary": "Tic-tac-toe reinforcement-learning notebook experiments.",
+      "start": "Inspect the notebook and open work on reproducible headless training.",
+      "needs": "Python/notebook tooling; no special hardware for the small game.",
+      "limit": "Experimental learning exercise; policy results need a stated opponent and seed.",
+      "tags": ["Python", "CPU", "reinforcement learning", "notebooks"]
+    },
+    {
+      "repo": "toolcapsule",
+      "title": "ToolCapsule",
+      "category": "AI & developer tools",
+      "summary": "Signed WASI tools with explicit authority, bounded execution and replay.",
+      "start": "Build the real WASI fixture and follow the signing/CLI quick start.",
+      "needs": "Rust with the WASI target; inspect current security maintenance before embedding.",
+      "limit": "No independent sandbox audit; a signature is not a grant of ambient host authority.",
+      "tags": ["Rust", "Wasm", "WASI", "MCP", "security"]
+    },
+    {
+      "repo": "xsparc",
+      "title": "GitHub Profile & Catalog",
+      "category": "Profile & navigation",
+      "summary": "A starting point for exploring this public source portfolio.",
+      "start": "Open the offline catalog, filter by domain or search for a runtime/device.",
+      "needs": "A browser for the generated catalog; Python for content generation.",
+      "limit": "A reviewed inventory snapshot, not a live CI or deployment-status dashboard.",
+      "tags": ["HTML", "Python", "browser", "portfolio"]
+    },
+    {
+      "repo": "yocto-qemu-edu-lab",
+      "title": "Yocto + QEMU EDU Lab",
+      "category": "Devices & operating systems",
+      "summary": "Linux image and driver exercises for virtual PCI and platform devices.",
+      "start": "Follow the pinned source setup and staged lab guides for x86-64 or ARM64.",
+      "needs": "Linux, substantial build storage and Yocto/QEMU toolchains.",
+      "limit": "Virtual-device educational lab; a full image build is separate from metadata checks.",
+      "tags": ["C", "Linux", "Yocto", "QEMU", "drivers"]
+    }
+  ]
+}

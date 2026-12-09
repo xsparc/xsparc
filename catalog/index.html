@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Explore Louijie's projects</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #15312f;
+        --muted: #45615f;
+        --line: #c9d7d0;
+        --paper: #f7f8f3;
+        --green: #006d62;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          17px/1.55 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1250px;
+        margin: auto;
+        padding: 48px 24px;
+      }
+      header {
+        max-width: 850px;
+        margin-bottom: 32px;
+      }
+      .eyebrow {
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--green);
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 6vw, 4rem);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        margin: 12px 0 20px;
+      }
+      header p {
+        color: var(--muted);
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 3px;
+      }
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #b45910;
+        outline-offset: 4px;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: end;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+      }
+      .field {
+        flex: 2;
+        min-width: 220px;
+      }
+      .field.domain {
+        flex: 1;
+      }
+      label {
+        display: block;
+        font-weight: 650;
+        margin-bottom: 6px;
+      }
+      input,
+      select,
+      button {
+        font: inherit;
+        border: 1px solid #66847c;
+        border-radius: 7px;
+        padding: 11px;
+        min-height: 48px;
+      }
+      input,
+      select {
+        width: 100%;
+        background: #fff;
+        color: var(--ink);
+      }
+      button {
+        cursor: pointer;
+        background: var(--green);
+        color: #fff;
+        padding-inline: 20px;
+      }
+      #count {
+        margin: 20px 0;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 335px), 1fr));
+        gap: 18px;
+      }
+      article {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      article[hidden] {
+        display: none;
+      }
+      .category {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--muted);
+        margin: 0;
+      }
+      h2 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+        margin: 10px 0;
+      }
+      article > p {
+        margin: 10px 0;
+      }
+      dl {
+        font-size: 15px;
+        margin: 10px 0;
+      }
+      dt {
+        font-weight: 700;
+        margin-top: 10px;
+      }
+      dd {
+        margin: 2px 0;
+        color: var(--muted);
+      }
+      .tags {
+        font-size: 13px;
+        color: var(--green);
+        font-weight: 600;
+      }
+      .work {
+        margin-top: auto;
+        padding-top: 18px;
+        font-size: 15px;
+      }
+      footer {
+        margin-top: 40px;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      #empty {
+        padding: 32px;
+        border: 1px dashed var(--line);
+      }
+      @media (max-width: 500px) {
+        main {
+          padding: 28px 16px;
+        }
+        .filters {
+          padding: 16px;
+        }
+        .field {
+          min-width: 100%;
+        }
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Louijie Compo · Public source projects</p>
+        <h1>Find a project.<br />Know where to start.</h1>
+        <p>
+          Explore systems, simulations and learning experiments. Each project
+          includes a first step, prerequisites and the limits of its claims.
+        </p>
+      </header>
+      <section class="filters" aria-label="Filter projects">
+        <div class="field">
+          <label for="search">Search projects</label
+          ><input
+            id="search"
+            type="search"
+            placeholder="Try Python, sensors, replay or Rust"
+            autocomplete="off"
+          />
+        </div>
+        <div class="field domain">
+          <label for="domain">Domain</label
+          ><select id="domain">
+            <option value="">All domains</option>
+            <option>AI &amp; developer tools</option><option>Simulation &amp; graphics</option><option>Devices &amp; operating systems</option><option>Learning &amp; experiments</option><option>Profile &amp; navigation</option>
+          </select>
+        </div>
+        <button id="clear" type="button">Clear filters</button>
+      </section>
+      <p id="count" role="status" aria-live="polite">21 projects</p>
+      <noscript
+        ><p>
+          JavaScript is off. All projects remain available below; use your
+          browser's Find command.
+        </p></noscript
+      >
+      <p id="empty" hidden>
+        No projects match. Try another term or clear the filters.
+      </p>
+      <section class="grid" aria-label="Projects"><article data-category="Simulation &amp; graphics">
+<p class="category">Simulation &amp; graphics</p><h2><a href="https://github.com/xsparc/aeroloop#readme">AeroLoop</a></h2>
+<p>Drone control experiments with recorded acceptance evidence.</p><dl><dt>Start here</dt><dd>Begin with the CPU controller and replay instructions in the README.</dd><dt>You will need</dt><dd>CPU for controller tests; optional simulation/GPU tooling.</dd><dt>Scope</dt><dd>Simulation evidence does not qualify physical flight.</dd></dl>
+<p class="tags">Python · C++ · CPU · drone</p><a class="work" href="https://github.com/xsparc/aeroloop/pulls">Review ongoing work →</a></article>
+<article data-category="AI &amp; developer tools">
+<p class="category">AI &amp; developer tools</p><h2><a href="https://github.com/xsparc/causalspan#readme">CausalSpan</a></h2>
+<p>Local OpenTelemetry traces, comparisons and mocked tool replay.</p><dl><dt>Start here</dt><dd>Follow the Python quick start to record and inspect a local trace.</dd><dt>You will need</dt><dd>Python; real provider credentials are unnecessary for mocked replay.</dd><dt>Scope</dt><dd>Recorded or mocked calls are not proof of live-provider behavior.</dd></dl>
+<p class="tags">Python · CPU · OpenTelemetry · agents</p><a class="work" href="https://github.com/xsparc/causalspan/pulls">Review ongoing work →</a></article>
+<article data-category="Simulation &amp; graphics">
+<p class="category">Simulation &amp; graphics</p><h2><a href="https://github.com/xsparc/cogniform#readme">Cogniform</a></h2>
+<p>Agent-controlled 3D scenes with versioned observations and replay.</p><dl><dt>Start here</dt><dd>Read the Rust example workflow and its observation/replay contracts.</dd><dt>You will need</dt><dd>Rust; renderer requirements depend on the selected example.</dd><dt>Scope</dt><dd>Experimental engine; diagnostic images accompany canonical scene data.</dd></dl>
+<p class="tags">Rust · 3D · agents</p><a class="work" href="https://github.com/xsparc/cogniform/pulls">Review ongoing work →</a></article>
+<article data-category="Learning &amp; experiments">
+<p class="category">Learning &amp; experiments</p><h2><a href="https://github.com/xsparc/cuda-examples#readme">CUDA Examples</a></h2>
+<p>Notebook experiments in GPU programming and image operations.</p><dl><dt>Start here</dt><dd>Inspect the notebooks and their CUDA environment requirements.</dd><dt>You will need</dt><dd>Notebook environment and a compatible CUDA GPU for native execution.</dd><dt>Scope</dt><dd>Default-branch notebooks are experiments; newer CLI work may still be in a draft PR.</dd></dl>
+<p class="tags">Python · CUDA · GPU · notebooks</p><a class="work" href="https://github.com/xsparc/cuda-examples/pulls">Review ongoing work →</a></article>
+<article data-category="AI &amp; developer tools">
+<p class="category">AI &amp; developer tools</p><h2><a href="https://github.com/xsparc/edgeforge#readme">EdgeForge</a></h2>
+<p>Reproducible model artifacts and explicit edge-runtime contracts.</p><dl><dt>Start here</dt><dd>Use the README&#x27;s local artifact workflow and inspect backend limitations.</dd><dt>You will need</dt><dd>Python; backend-specific runtimes are optional integrations.</dd><dt>Scope</dt><dd>Artifact validation alone does not prove target-device inference.</dd></dl>
+<p class="tags">Python · CPU · models · edge</p><a class="work" href="https://github.com/xsparc/edgeforge/pulls">Review ongoing work →</a></article>
+<article data-category="Learning &amp; experiments">
+<p class="category">Learning &amp; experiments</p><h2><a href="https://github.com/xsparc/elk-kubernetes#readme">ELK Kubernetes</a></h2>
+<p>A starting point for an Elasticsearch, Logstash and Kibana lab.</p><dl><dt>Start here</dt><dd>Check the README and open PRs for the first runnable ingestion lab.</dd><dt>You will need</dt><dd>A local Kubernetes environment for eventual runtime exercises.</dd><dt>Scope</dt><dd>The reviewed default branch is a README scaffold, not a production deployment.</dd></dl>
+<p class="tags">Kubernetes · logs · containers</p><a class="work" href="https://github.com/xsparc/elk-kubernetes/pulls">Review ongoing work →</a></article>
+<article data-category="Profile &amp; navigation">
+<p class="category">Profile &amp; navigation</p><h2><a href="https://github.com/xsparc/xsparc#readme">GitHub Profile &amp; Catalog</a></h2>
+<p>A starting point for exploring this public source portfolio.</p><dl><dt>Start here</dt><dd>Open the offline catalog, filter by domain or search for a runtime/device.</dd><dt>You will need</dt><dd>A browser for the generated catalog; Python for content generation.</dd><dt>Scope</dt><dd>A reviewed inventory snapshot, not a live CI or deployment-status dashboard.</dd></dl>
+<p class="tags">HTML · Python · browser · portfolio</p><a class="work" href="https://github.com/xsparc/xsparc/pulls">Review ongoing work →</a></article>
+<article data-category="Devices &amp; operating systems">
+<p class="category">Devices &amp; operating systems</p><h2><a href="https://github.com/xsparc/iSensor-FX3-API#readme">iSensor FX3 API</a></h2>
+<p>Host API for an FX3-based sensor evaluation interface.</p><dl><dt>Start here</dt><dd>Inspect the host library, solution and included API examples.</dd><dt>You will need</dt><dd>Windows/.NET Framework; compatible USB hardware for device integration.</dd><dt>Scope</dt><dd>Offline host tests cannot establish USB or sensor behavior.</dd></dl>
+<p class="tags">C# · Windows · USB · hardware</p><a class="work" href="https://github.com/xsparc/iSensor-FX3-API/pulls">Review ongoing work →</a></article>
+<article data-category="Devices &amp; operating systems">
+<p class="category">Devices &amp; operating systems</p><h2><a href="https://github.com/xsparc/iSensor-FX3-Firmware#readme">iSensor FX3 Firmware</a></h2>
+<p>FX3 firmware for sensor communication and streaming.</p><dl><dt>Start here</dt><dd>Read firmware build prerequisites before attempting a device image.</dd><dt>You will need</dt><dd>Vendor FX3 SDK, ARM toolchain and a compatible evaluation board.</dd><dt>Scope</dt><dd>Host-side C tests do not qualify a firmware image or board.</dd></dl>
+<p class="tags">C · firmware · USB · hardware</p><a class="work" href="https://github.com/xsparc/iSensor-FX3-Firmware/pulls">Review ongoing work →</a></article>
+<article data-category="Simulation &amp; graphics">
+<p class="category">Simulation &amp; graphics</p><h2><a href="https://github.com/xsparc/ludoweave-engine#readme">LudoWeave Engine</a></h2>
+<p>Small deterministic 2D worlds, typed commands and verified replay.</p><dl><dt>Start here</dt><dd>Run the headless Python quick start before optional graphics/audio examples.</dd><dt>You will need</dt><dd>Python and CPU for headless workflows; optional graphics/audio backends.</dd><dt>Scope</dt><dd>Community-alpha engine; backend and replay claims have explicit boundaries.</dd></dl>
+<p class="tags">Python · CPU · 2D · games · replay</p><a class="work" href="https://github.com/xsparc/ludoweave-engine/pulls">Review ongoing work →</a></article>
+<article data-category="Devices &amp; operating systems">
+<p class="category">Devices &amp; operating systems</p><h2><a href="https://github.com/xsparc/MakopaOS#readme">MakopaOS</a></h2>
+<p>Educational BIOS and Rust/UEFI operating-system experiments.</p><dl><dt>Start here</dt><dd>Follow the pinned toolchain and QEMU verification instructions.</dd><dt>You will need</dt><dd>Rust, assembler and pinned emulator/firmware dependencies.</dd><dt>Scope</dt><dd>An educational kernel lab, not a general-purpose production OS.</dd></dl>
+<p class="tags">Rust · assembly · QEMU · kernel</p><a class="work" href="https://github.com/xsparc/MakopaOS/pulls">Review ongoing work →</a></article>
+<article data-category="Devices &amp; operating systems">
+<p class="category">Devices &amp; operating systems</p><h2><a href="https://github.com/xsparc/mems-fxlp#readme">MEMS FXLP</a></h2>
+<p>Windows sensor evaluation and signal-analysis application.</p><dl><dt>Start here</dt><dd>Inspect the WPF solution and device prerequisites.</dd><dt>You will need</dt><dd>Windows/.NET Framework; a compatible sensor interface for live capture.</dd><dt>Scope</dt><dd>Raw samples require known timing and calibration for physical interpretation.</dd></dl>
+<p class="tags">C# · Windows · sensors · hardware · FFT</p><a class="work" href="https://github.com/xsparc/mems-fxlp/pulls">Review ongoing work →</a></article>
+<article data-category="Simulation &amp; graphics">
+<p class="category">Simulation &amp; graphics</p><h2><a href="https://github.com/xsparc/omniweft#readme">Omniweft</a></h2>
+<p>A C++ world engine with a Python SDK and recoverable scene edits.</p><dl><dt>Start here</dt><dd>Follow the native build and SDK examples, then inspect recorded renderer evidence.</dd><dt>You will need</dt><dd>C++20 toolchain; Vulkan-capable graphics for presentation paths.</dd><dt>Scope</dt><dd>Experimental engine; source, SDK and renderer evidence have separate scopes.</dd></dl>
+<p class="tags">C++ · Python · Vulkan · 3D</p><a class="work" href="https://github.com/xsparc/omniweft/pulls">Review ongoing work →</a></article>
+<article data-category="Learning &amp; experiments">
+<p class="category">Learning &amp; experiments</p><h2><a href="https://github.com/xsparc/pwa-sensors#readme">PWA Sensors</a></h2>
+<p>Browser sensor exploration project.</p><dl><dt>Start here</dt><dd>Check the README and open PRs for the first live sensor workflow.</dd><dt>You will need</dt><dd>A compatible browser/device; permissions and secure-context support vary.</dd><dt>Scope</dt><dd>The reviewed default branch is a scaffold; simulated browser tests do not qualify physical sensors.</dd></dl>
+<p class="tags">JavaScript · browser · sensors</p><a class="work" href="https://github.com/xsparc/pwa-sensors/pulls">Review ongoing work →</a></article>
+<article data-category="AI &amp; developer tools">
+<p class="category">AI &amp; developer tools</p><h2><a href="https://github.com/xsparc/quorumlens#readme">QuorumLens</a></h2>
+<p>Distributed-store experiments and bounded consistency checking.</p><dl><dt>Start here</dt><dd>Run the documented local cluster and small-history checking examples.</dd><dt>You will need</dt><dd>Rust and local processes for the native demonstration.</dd><dt>Scope</dt><dd>Bounded histories and modeled assumptions are not a production consistency guarantee.</dd></dl>
+<p class="tags">Rust · CPU · distributed systems</p><a class="work" href="https://github.com/xsparc/quorumlens/pulls">Review ongoing work →</a></article>
+<article data-category="AI &amp; developer tools">
+<p class="category">AI &amp; developer tools</p><h2><a href="https://github.com/xsparc/readback-matrix#readme">Readback Matrix</a></h2>
+<p>Regression matrices for generated artifacts and adapter read-back.</p><dl><dt>Start here</dt><dd>Follow the Python adapter and matrix examples.</dd><dt>You will need</dt><dd>Python; each adapter declares its own executable/environment requirements.</dd><dt>Scope</dt><dd>Read-back results apply to the selected adapters and declared evidence scope.</dd></dl>
+<p class="tags">Python · CPU · testing · artifacts</p><a class="work" href="https://github.com/xsparc/readback-matrix/pulls">Review ongoing work →</a></article>
+<article data-category="Simulation &amp; graphics">
+<p class="category">Simulation &amp; graphics</p><h2><a href="https://github.com/xsparc/simweave#readme">SimWeave</a></h2>
+<p>Scenario-driven simulation, telemetry and regression comparisons.</p><dl><dt>Start here</dt><dd>Begin with the lightweight Python workflow before ROS/Gazebo integrations.</dd><dt>You will need</dt><dd>Python/CPU for core paths; external simulators for their integration lanes.</dd><dt>Scope</dt><dd>Saved simulation evidence retains its simulator and observation assumptions.</dd></dl>
+<p class="tags">Python · CPU · ROS · Gazebo</p><a class="work" href="https://github.com/xsparc/simweave/pulls">Review ongoing work →</a></article>
+<article data-category="Learning &amp; experiments">
+<p class="category">Learning &amp; experiments</p><h2><a href="https://github.com/xsparc/slash#readme">Slash</a></h2>
+<p>Unreal C++ exercises with a flying pawn and character scaffold.</p><dl><dt>Start here</dt><dd>Inspect source and open build-repair work before attempting gameplay.</dd><dt>You will need</dt><dd>Licensed Unreal Engine and its native C++ toolchain; original Content assets are absent.</dd><dt>Scope</dt><dd>Source-only prototype; original maps and input assets are not a playable checkout.</dd></dl>
+<p class="tags">C++ · Unreal · games · Windows</p><a class="work" href="https://github.com/xsparc/slash/pulls">Review ongoing work →</a></article>
+<article data-category="Learning &amp; experiments">
+<p class="category">Learning &amp; experiments</p><h2><a href="https://github.com/xsparc/super-octo-eureka#readme">Super Octo Eureka</a></h2>
+<p>Tic-tac-toe reinforcement-learning notebook experiments.</p><dl><dt>Start here</dt><dd>Inspect the notebook and open work on reproducible headless training.</dd><dt>You will need</dt><dd>Python/notebook tooling; no special hardware for the small game.</dd><dt>Scope</dt><dd>Experimental learning exercise; policy results need a stated opponent and seed.</dd></dl>
+<p class="tags">Python · CPU · reinforcement learning · notebooks</p><a class="work" href="https://github.com/xsparc/super-octo-eureka/pulls">Review ongoing work →</a></article>
+<article data-category="AI &amp; developer tools">
+<p class="category">AI &amp; developer tools</p><h2><a href="https://github.com/xsparc/toolcapsule#readme">ToolCapsule</a></h2>
+<p>Signed WASI tools with explicit authority, bounded execution and replay.</p><dl><dt>Start here</dt><dd>Build the real WASI fixture and follow the signing/CLI quick start.</dd><dt>You will need</dt><dd>Rust with the WASI target; inspect current security maintenance before embedding.</dd><dt>Scope</dt><dd>No independent sandbox audit; a signature is not a grant of ambient host authority.</dd></dl>
+<p class="tags">Rust · Wasm · WASI · MCP · security</p><a class="work" href="https://github.com/xsparc/toolcapsule/pulls">Review ongoing work →</a></article>
+<article data-category="Devices &amp; operating systems">
+<p class="category">Devices &amp; operating systems</p><h2><a href="https://github.com/xsparc/yocto-qemu-edu-lab#readme">Yocto + QEMU EDU Lab</a></h2>
+<p>Linux image and driver exercises for virtual PCI and platform devices.</p><dl><dt>Start here</dt><dd>Follow the pinned source setup and staged lab guides for x86-64 or ARM64.</dd><dt>You will need</dt><dd>Linux, substantial build storage and Yocto/QEMU toolchains.</dd><dt>Scope</dt><dd>Virtual-device educational lab; a full image build is separate from metadata checks.</dd></dl>
+<p class="tags">C · Linux · Yocto · QEMU · drivers</p><a class="work" href="https://github.com/xsparc/yocto-qemu-edu-lab/pulls">Review ongoing work →</a></article></section>
+      <footer>
+        Reviewed 2026-12-09 · 21 active public source repositories. Forks
+        and archived repositories are excluded. This is a reviewed snapshot, not
+        a live CI dashboard. Draft work is not described as shipped. This file
+        works offline; repository links need a connection.
+        <a href="https://github.com/xsparc">GitHub profile</a>
+      </footer>
+    </main>
+    <script>
+      // This source is embedded at generation time so the catalog remains one offline file.
+const search = /** @type {HTMLInputElement} */ (
+  document.querySelector("#search")
+);
+const domain = /** @type {HTMLSelectElement} */ (
+  document.querySelector("#domain")
+);
+const cards = [...document.querySelectorAll("article")];
+const count = /** @type {HTMLElement} */ (document.querySelector("#count"));
+const empty = /** @type {HTMLElement} */ (document.querySelector("#empty"));
+const clear = /** @type {HTMLButtonElement} */ (
+  document.querySelector("#clear")
+);
+const normalized = cards.map((card) => card.textContent.toLocaleLowerCase());
+function filter() {
+  const words = search.value
+    .trim()
+    .toLocaleLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+  let visible = 0;
+  cards.forEach((card, i) => {
+    const match =
+      (!domain.value || card.dataset.category === domain.value) &&
+      words.every((word) => normalized[i].includes(word));
+    card.hidden = !match;
+    if (match) visible++;
+  });
+  count.textContent = `${visible} of ${cards.length} projects`;
+  empty.hidden = visible !== 0;
+}
+search.addEventListener("input", filter);
+domain.addEventListener("change", filter);
+clear.addEventListener("click", () => {
+  search.value = "";
+  domain.value = "";
+  filter();
+  search.focus();
+});
+filter();
+
+    </script>
+  </body>
+</html>
